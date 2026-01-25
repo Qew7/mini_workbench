@@ -5,6 +5,19 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # API routes
+  namespace :api do
+    namespace :v1 do
+      # API routes will be defined here
+    end
+  end
+
+  # Swagger API (serves swagger.yaml files)
+  mount Rswag::Api::Engine => "/api-docs"
+  
+  # Swagger UI (interactive documentation)
+  mount Rswag::Ui::Engine => "/api-docs"
+
   # Defines the root path route ("/")
   # root "posts#index"
 end
