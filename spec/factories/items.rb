@@ -1,5 +1,6 @@
 FactoryBot.define do
   factory :item do
+    association :user
     name { "Test Model" }
     item_type { :model }
     status { :not_started }

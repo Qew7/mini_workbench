@@ -2,6 +2,7 @@ require "rails_helper"
 
 RSpec.describe Item, type: :model do
   describe "associations" do
+    it { should belong_to(:user) }
     it { should belong_to(:parent).optional.class_name("Item") }
     it { should have_many(:children).class_name("Item") }
     it { should belong_to(:cover_photo).optional.class_name("Photo") }

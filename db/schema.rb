@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_25_000432) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_25_012455) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -110,12 +110,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_25_000432) do
     t.datetime "started_at"
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
     t.index ["cached_status"], name: "index_items_on_cached_status"
     t.index ["cover_photo_id"], name: "index_items_on_cover_photo_id"
     t.index ["discarded_at"], name: "index_items_on_discarded_at"
     t.index ["item_type"], name: "index_items_on_item_type"
     t.index ["parent_id"], name: "index_items_on_parent_id"
     t.index ["status"], name: "index_items_on_status"
+    t.index ["user_id"], name: "index_items_on_user_id"
     t.check_constraint "cached_status = ANY (ARRAY['-200'::integer, '-100'::integer, 0, 25, 50, 100, 200, 300, 350, 400, 450, 470, 480, 500])", name: "check_items_cached_status"
     t.check_constraint "item_type = ANY (ARRAY[0, 1, 2, 3])", name: "check_items_item_type"
     t.check_constraint "name IS NOT NULL AND length(TRIM(BOTH FROM name)) > 0", name: "check_items_name_not_empty"
@@ -226,6 +228,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_25_000432) do
   add_foreign_key "item_tags", "tags"
   add_foreign_key "items", "items", column: "parent_id", on_delete: :nullify
   add_foreign_key "items", "photos", column: "cover_photo_id", on_delete: :nullify
+  add_foreign_key "items", "users"
   add_foreign_key "kit_models", "kits"
   add_foreign_key "kits", "users", on_delete: :nullify
   add_foreign_key "paints", "paint_brands", column: "brand_id"

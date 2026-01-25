@@ -1,6 +1,7 @@
 class Item < ApplicationRecord
   include Discard::Model
 
+  belongs_to :user
   belongs_to :parent, class_name: "Item", optional: true
   has_many :children, class_name: "Item", foreign_key: :parent_id
   belongs_to :cover_photo, class_name: "Photo", optional: true

@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   include Discard::Model
 
+  has_many :items, dependent: :destroy
   has_many :kits, dependent: :destroy
   has_many :item_status_histories, foreign_key: :changed_by_id, dependent: :nullify
 
