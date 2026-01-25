@@ -28,5 +28,8 @@ module MiniWorkbench
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Maximum depth for item hierarchy
+    config.max_item_hierarchy_depth = ENV.fetch("MAX_ITEM_HIERARCHY_DEPTH", 3).to_i
   end
 end
